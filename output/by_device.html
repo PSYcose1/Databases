@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Распределение по приборам</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 24px; color: #1f2937; }
+  h1 { font-size: 20px; margin-bottom: 8px; }
+  pre { background: #f3f4f6; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 13px; }
+  table.data-table { border-collapse: collapse; margin-top: 16px; width: 100%; max-width: 960px; }
+  table.data-table th, table.data-table td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  table.data-table th { background: #e5e7eb; }
+  table.data-table tr:nth-child(even) { background: #f9fafb; }
+</style>
+</head>
+<body>
+  <h1>Распределение по приборам</h1>
+  <pre>SELECT
+    COALESCE(device, &#x27;Нет данных&#x27;) AS &#x27;Прибор&#x27;,
+    COUNT(*) AS &#x27;Число измерений&#x27;,
+    ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS &#x27;Процент&#x27;
+FROM measurements
+GROUP BY device
+ORDER BY COUNT(*) DESC;</pre>
+  <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Прибор</th>
+      <th>Число измерений</th>
+      <th>Процент</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Cryostat_D</td>
+      <td>248049</td>
+      <td>24.80</td>
+    </tr>
+    <tr>
+      <td>Interferometer_C</td>
+      <td>247958</td>
+      <td>24.80</td>
+    </tr>
+    <tr>
+      <td>Detector_B</td>
+      <td>247329</td>
+      <td>24.73</td>
+    </tr>
+    <tr>
+      <td>Spectrometer_A</td>
+      <td>246771</td>
+      <td>24.68</td>
+    </tr>
+    <tr>
+      <td>Нет данных</td>
+      <td>9893</td>
+      <td>0.99</td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>

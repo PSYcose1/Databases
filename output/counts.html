@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Число строк в таблицах</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 24px; color: #1f2937; }
+  h1 { font-size: 20px; margin-bottom: 8px; }
+  pre { background: #f3f4f6; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 13px; }
+  table.data-table { border-collapse: collapse; margin-top: 16px; width: 100%; max-width: 960px; }
+  table.data-table th, table.data-table td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+  table.data-table th { background: #e5e7eb; }
+  table.data-table tr:nth-child(even) { background: #f9fafb; }
+</style>
+</head>
+<body>
+  <h1>Число строк в таблицах</h1>
+  <pre>SELECT &#x27;measurements&#x27; AS &#x27;Название таблицы&#x27;, COUNT(*) AS &#x27;Число строк&#x27; FROM measurements
+UNION ALL
+SELECT &#x27;devices_allowed&#x27;, COUNT(*) FROM devices_allowed
+UNION ALL
+SELECT &#x27;modes_allowed&#x27;, COUNT(*) FROM modes_allowed;</pre>
+  <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Название таблицы</th>
+      <th>Число строк</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>measurements</td>
+      <td>1000000</td>
+    </tr>
+    <tr>
+      <td>devices_allowed</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>modes_allowed</td>
+      <td>4</td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>
